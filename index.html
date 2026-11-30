@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0c">
+  <meta name="description" content="A minimal, privacy-minded personal interface for iPhone.">
+  <title>Nothing / Private</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Home"><span class="mark">N</span><span>NOTHING<span class="muted"> / PRIVATE</span></span></a>
+      <div class="top-actions">
+        <span class="status-dot" title="Local interface"></span>
+        <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="eyebrow"><span class="live-dot"></span> PERSONAL ENVIRONMENT <span class="eyebrow-right" id="dateLabel">—</span></div>
+          <div class="clock-row"><div id="clock" class="clock">00:00</div><div class="clock-meta"><span id="dayLabel">MONDAY</span><span id="weatherNote">LOCAL / PRIVATE</span></div></div>
+          <div class="rule"></div>
+          <div class="section-head"><h1>Essentials</h1><span class="section-index">01 — DAILY</span></div>
+          <div class="app-grid" id="essentialGrid">
+            <a class="app-tile" href="tel:" data-app="Phone"><span class="app-icon">✳</span><span>Phone</span></a>
+            <a class="app-tile" href="sms:" data-app="Messages"><span class="app-icon">▤</span><span>Messages</span></a>
+            <a class="app-tile" href="music:" data-app="Music"><span class="app-icon">♫</span><span>Music</span></a>
+            <a class="app-tile" href="photos-redirect:" data-app="Photos"><span class="app-icon">▧</span><span>Photos</span></a>
+            <a class="app-tile" href="https://www.google.com/" data-app="Search"><span class="app-icon">⌕</span><span>Search</span></a>
+            <a class="app-tile" href="https://maps.apple.com/" data-app="Maps"><span class="app-icon">⌖</span><span>Maps</span></a>
+            <a class="app-tile" href="mailto:" data-app="Mail"><span class="app-icon">✉</span><span>Mail</span></a>
+            <a class="app-tile" href="App-prefs:" data-app="Settings"><span class="app-icon">⚙</span><span>Settings</span></a>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <article class="panel status-panel">
+            <div class="panel-top"><span class="eyebrow">SYSTEM STATUS</span><span class="tiny-mark">02</span></div>
+            <div class="status-line"><span class="status-symbol">◈</span><div><strong>Privacy posture</strong><small>Review your controls</small></div><span class="arrow">↗</span></div>
+            <div class="status-line"><span class="status-symbol">⌁</span><div><strong>Device maintenance</strong><small>Battery, storage, updates</small></div><span class="arrow">↗</span></div>
+            <button class="text-button" data-go="privacy">OPEN PRIVACY CENTER <span>↗</span></button>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-top"><span class="eyebrow">INTENTION</span><span class="tiny-mark">03</span></div>
+            <div class="focus-title">Less noise.<br>More control.</div>
+            <p>Your phone should work for you, not compete for your attention.</p>
+            <button class="outline-button" data-go="focus">CONFIGURE FOCUS ↗</button>
+          </article>
+        </div>
+        <div class="footer-note"><span>DESIGNED FOR CONTROL</span><span>V1.0.0 / LOCAL</span></div>
+      </section>
+
+      <section class="view" id="view-apps">
+        <div class="page-heading"><div class="eyebrow">DIRECTORY / 02</div><h1>Applications<span class="heading-dot">.</span></h1><p>A clean index for the tools you actually use.</p></div>
+        <label class="search-box"><span>⌕</span><input id="appSearch" type="search" placeholder="Find an application" autocomplete="off"></label>
+        <div class="app-category"><div class="section-head"><h2>Communication</h2><span class="section-index">01</span></div><div class="link-list" id="communicationApps"></div></div>
+        <div class="app-category"><div class="section-head"><h2>Utility</h2><span class="section-index">02</span></div><div class="link-list" id="utilityApps"></div></div>
+        <div class="app-category"><div class="section-head"><h2>Web</h2><span class="section-index">03</span></div><div class="link-list" id="webApps"></div></div>
+        <p class="fine-print">App links are shortcuts only. iOS decides which app opens each link.</p>
+      </section>
+
+      <section class="view" id="view-privacy">
+        <div class="page-heading"><div class="eyebrow">CONTROL CENTER / 03</div><h1>Privacy<span class="heading-dot">.</span></h1><p>A practical audit list for reducing unnecessary data exposure on iOS.</p></div>
+        <div class="notice"><span class="notice-icon">i</span><p><strong>Important distinction</strong><br>This PWA cannot change iOS permissions or enforce operating-system security. Use these items to review Apple's settings yourself.</p></div>
+        <div class="progress-card">
+          <div class="progress-top"><div><span class="eyebrow">YOUR REVIEW</span><div class="progress-number"><span id="privacyCount">0</span><small> / 10 reviewed</small></div></div><div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+        </div>
+        <div id="privacyChecklist" class="checklist"></div>
+        <div class="panel tip-panel"><span class="eyebrow">NETWORK LAYER</span><h2>Consider encrypted DNS</h2><p>A reputable DNS filtering service can block some known trackers and malicious domains. It does not make you anonymous or prevent Apple from processing data required to run iOS.</p><a href="https://support.apple.com/guide/iphone/configure-dns-iph6e5e72b2/ios" target="_blank" rel="noopener">Apple DNS configuration guide ↗</a></div>
+      </section>
+
+      <section class="view" id="view-device">
+        <div class="page-heading"><div class="eyebrow">CARE / 04</div><h1>Device health<span class="heading-dot">.</span></h1><p>Keep the hardware healthy and make software decisions deliberately.</p></div>
+        <div class="metric-grid">
+          <div class="metric"><span class="eyebrow">BATTERY</span><strong>Review</strong><small>Settings → Battery → Battery Health</small></div>
+          <div class="metric"><span class="eyebrow">STORAGE</span><strong>Review</strong><small>Settings → General → iPhone Storage</small></div>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">MAINTENANCE LOG</span>
+          <h2>Keep a simple record</h2>
+          <p>Record battery capacity, free storage, and any update-related issues. This dashboard does not read hardware diagnostics automatically.</p>
+          <label class="field-label" for="batteryInput">Maximum battery capacity (%)</label>
+          <input class="field" id="batteryInput" inputmode="numeric" type="number" min="1" max="100" placeholder="e.g. 94">
+          <label class="field-label" for="storageInput">Available storage (GB)</label>
+          <input class="field" id="storageInput" inputmode="decimal" type="number" min="0" placeholder="e.g. 82">
+          <label class="field-label" for="notesInput">Maintenance notes</label>
+          <textarea class="field textarea" id="notesInput" rows="3" placeholder="Battery replacement, update observations…"></textarea>
+          <button class="primary-button" id="saveDevice">SAVE LOCAL RECORD</button>
+          <div class="saved-message" id="savedMessage" aria-live="polite"></div>
+        </div>
+        <div class="panel caution-panel"><span class="eyebrow">UPDATE POLICY</span><h2>Don't freeze security updates</h2><p>Review major iOS releases before installing, back up first, and install security fixes. Staying indefinitely on old firmware increases risk and may limit app compatibility.</p><a href="https://support.apple.com/guide/iphone/update-ios-iph3e504502/ios" target="_blank" rel="noopener">Apple update guide ↗</a></div>
+      </section>
+
+      <section class="view" id="view-focus">
+        <div class="page-heading"><div class="eyebrow">ATTENTION / 05</div><h1>Focus<span class="heading-dot">.</span></h1><p>Use Apple's built-in Focus modes to reduce interruptions without breaking important alerts.</p></div>
+        <div class="focus-list">
+          <div class="focus-item"><span class="focus-number">01</span><div><strong>Personal</strong><small>People and apps you choose. Everything else stays quiet.</small></div><span class="focus-glyph">◉</span></div>
+          <div class="focus-item"><span class="focus-number">02</span><div><strong>Deep work</strong><small>Allow only essential contacts and time-sensitive apps.</small></div><span class="focus-glyph">⊙</span></div>
+          <div class="focus-item"><span class="focus-number">03</span><div><strong>Sleep</strong><small>Silence routine notifications and keep emergency access.</small></div><span class="focus-glyph">◌</span></div>
+        </div>
+        <div class="panel"><span class="eyebrow">SYSTEM SHORTCUT</span><h2>Open Focus settings</h2><p>Configure the actual iOS Focus modes, allowed people, allowed apps, and schedules here.</p><a href="App-prefs:root=DO_NOT_DISTURB" class="primary-link">OPEN SETTINGS ↗</a></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-view="home"><span>⌂</span><small>HOME</small></button>
+      <button class="nav-item" data-view="apps"><span>▦</span><small>APPS</small></button>
+      <button class="nav-item" data-view="privacy"><span>◈</span><small>PRIVACY</small></button>
+      <button class="nav-item" data-view="device"><span>⌁</span><small>DEVICE</small></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
